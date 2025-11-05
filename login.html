@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFTBOT - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Lora:wght@400;500;600&family=Horizon&display=swap" rel="stylesheet">
+    <style>
+       
+        /*login page style*/
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('images/blue_bckg.jpg') center/cover no-repeat;
+            padding: 20px;
+            position: relative;
+        }
+
+        .login-card {
+            background: #000b3b;
+            padding: 50px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .login-logo {
+            margin-bottom: 30px;
+        }
+
+        .login-logo h1 {
+            font-family: 'Abril Fatface', serif;
+            font-size: 42px;
+            color: #ffea00;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .login-title {
+            font-family: 'Horizon', sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            color: #0072fe;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #0073ff;
+            font-family: 'Lora', serif;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 15px;
+            border: 2px solid #7cffef54;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: 'Lora', serif;
+            transition: border-color 0.3s ease;
+            background: #ffffff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #7cffef;
+        }
+
+
+        /* Remember Me checkbox styles - SIMPLIFIED */
+        .remember-me {
+            margin-bottom: 15px;
+        }
+
+        .remember-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #0073ff;
+            font-family: 'Lora', serif;
+            font-size: 16px;
+            margin: 20px 0;
+            gap: 10px; /* Use gap instead of margin */
+        }
+
+        .remember-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: #0077ff; /* This styles the checkbox in modern browsers */
+        }
+
+        /* For better browser support */
+        .remember-label input[type="checkbox"]:checked {
+            background: #0077ff;
+            border-color: #0077ff;
+        }
+
+
+        .login-btn {
+            width: 100%;
+            background: #0077ff;
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .login-btn:hover {
+            background: #073163;
+        }
+
+        .login-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password {
+            color: #0077ff;
+            text-decoration: none;
+            font-family: 'Lora', serif;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: #7cffef;
+            text-decoration: underline;
+        }
+
+        .signup-link {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #7cffef54;
+            text-align: center;
+        }
+
+        .signup-link span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            letter-spacing: 1px;
+            color: #0073ff;
+        }
+
+        .signup-link a {
+            color: #0077ff;
+            text-decoration: none;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            letter-spacing: 1px;
+            margin-left: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #7cffef;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Lora', serif;
+            font-size: 14px;
+            display: none;
+            border: 1px solid #f5c6cb;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Password field specific styling */
+        .password-field {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #00336e;
+            cursor: pointer;
+        }
+
+        /* Loading spinner styles */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 11, 59, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-spinner.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #0077ff;
+            border-top: 5px solid #ffea00;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Disable form during loading */
+        .login-card.loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Rate Limiting Styles */
+        .attempts-warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Lora', serif;
+            font-size: 14px;
+            border: 1px solid #ffeaa7;
+            display: none;
+        }
+
+        .attempts-warning.show {
+            display: block;
+        }
+
+        .attempts-warning.locked {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .login-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .login-btn:disabled:hover {
+            background: #6c757d;
+        }
+
+
+
+
+
+
+    </style>
+
+
+
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="images/LOGO_LB.png" alt="LIFTBOT Logo">
+                <h1>LIFTBOT</h1>
+            </div>
+
+            <div class= "login-title">LOGIN PAGE</div>
+            
+            <div class="error-message" id="errorMessage">
+                If an error accours, a message will show here
+            </div>
+            <div class="attempts-warning" id="attemptsWarning">
+                <!-- Content will be filled by JavaScript -->
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password*</label>
+                    <div class="password-field">
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-links">
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+               <div class="form-group remember-me">
+                    <label class="remember-label">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    LOG IN
+                </button>
+
+                <div class="signup-link">
+                    <span>NEW TO THIS SITE?</span>
+                    <a href="#" id="signupLink">SIGN UP</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+
+    <script>
+        // ✅ COMPLETE STANDALONE ADMIN SYSTEM
+        // No backend needed - works entirely in browser
+        
+        // Your admin accounts (you can add multiple admins)
+        const adminAccounts = {
+            'fiyya3155@gmail.com': {
+                password: 'Fiyya@5531', // You can change this
+                name: 'Fiyya Admin',
+                adminID: 'ADM-FIY001',
+                role: 'super_admin'
+            },
+            'nysafiyya@gmail.com': {
+                password: 'Nysa@5531', // You can change this
+                name: 'Nysa Safiyya',
+                adminID: 'ADM-CADC0515',
+                role: 'admin'
+            },
+            'admin@liftbot.com': {
+                password: 'LiftBotAdmin2024!',
+                name: 'System Administrator', 
+                adminID: 'ADM-SYS001',
+                role: 'super_admin'
+            }
+        };
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            const errorMessage = document.getElementById('errorMessage');
+            const loginCard = document.querySelector('.login-card');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+
+            // Check if user is temporarily locked out
+            if (isUserLockedOut()) {
+                showError('Too many failed attempts. Please try again later.');
+                return;
+            }
+
+            // Simple validation
+            if (!email || !password) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            if (!email.includes('@')) {
+                showError('Please enter a valid email address');
+                return;
+            }
+
+            // Show loading state
+            showLoading(true, loginCard, loadingSpinner);
+            
+            // Simulate server processing
+            setTimeout(() => {
+                // Hide loading state
+                showLoading(false, loginCard, loadingSpinner);
+
+                // Check against our admin accounts
+                if (adminAccounts[email] && adminAccounts[email].password === password) {
+                    // ✅ SUCCESSFUL ADMIN LOGIN
+                    handleSuccessfulLogin();
+                    showError('');
+                    
+                    const admin = adminAccounts[email];
+                    
+                    // Store admin info
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('userEmail', email);
+                    localStorage.setItem('userName', admin.name);
+                    localStorage.setItem('adminID', admin.adminID);
+                    localStorage.setItem('userRole', admin.role);
+                    localStorage.setItem('loginMethod', 'standalone'); // Track this is standalone
+                    
+                    if (rememberMe) {
+                        localStorage.setItem('rememberMe', 'true');
+                        localStorage.setItem('savedEmail', email);
+                    } else {
+                        localStorage.removeItem('rememberMe');
+                        localStorage.removeItem('savedEmail');
+                    }
+                    
+                    // Redirect to dashboard
+                    window.location.href = 'index.html';
+                } else {
+                    // ❌ FAILED LOGIN
+                    handleFailedAttempt();
+                    showError('Invalid admin credentials. Please check your email and password.');
+                }
+            }, 1500);
+        });
+
+        // ✅ ADMIN MANAGEMENT FEATURE (Bonus!)
+        function addNewAdmin(email, password, name, adminID, role = 'admin') {
+            adminAccounts[email] = {
+                password: password,
+                name: name,
+                adminID: adminID,
+                role: role
+            };
+            console.log('New admin added:', email);
+        }
+
+        // Example: Add a new admin (you can call this anytime)
+        // addNewAdmin('newadmin@liftbot.com', 'NewAdmin123!', 'New Admin', 'ADM-NEW001');
+
+        // ✅ Easy switch to backend later
+        function switchToBackend(backendUrl) {
+            // When your friend sends backend details, call this function
+            console.log('Switching to backend:', backendUrl);
+            // We'll update the login logic here later
+        }
+
+        // Your existing functions remain the same...
+        // ... (keep showLoading, showError, handleFailedAttempt, etc.)
+
+        // Password toggle functionality
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            if (message) {
+                errorMessage.textContent = message;
+                errorMessage.classList.add('show');
+            } else {
+                errorMessage.classList.remove('show');
+            }
+        }
+
+        function showLoading(show, loginCard, loadingSpinner) {
+            if (show) {
+                loginCard.classList.add('loading');
+                loadingSpinner.classList.add('active');
+            } else {
+                loginCard.classList.remove('loading');
+                loadingSpinner.classList.remove('active');
+            }
+        }
+
+        // Rate limiting functions (keep your existing ones)
+        function handleFailedAttempt() {
+            let attempts = parseInt(localStorage.getItem('loginAttempts') || '0');
+            attempts++;
+            localStorage.setItem('loginAttempts', attempts.toString());
+            localStorage.setItem('lastFailedAttempt', Date.now().toString());
+            updateAttemptsWarning(attempts);
+        }
+
+        function handleSuccessfulLogin() {
+            localStorage.removeItem('loginAttempts');
+            localStorage.removeItem('lastFailedAttempt');
+        }
+
+        function isUserLockedOut() {
+            const attempts = parseInt(localStorage.getItem('loginAttempts') || '0');
+            const lastAttempt = parseInt(localStorage.getItem('lastFailedAttempt') || '0');
+            const now = Date.now();
+            
+            if (attempts >= 3 && (now - lastAttempt) < 5 * 60 * 1000) {
+                return true;
+            }
+            
+            if (attempts > 0 && (now - lastAttempt) >= 5 * 60 * 1000) {
+                localStorage.removeItem('loginAttempts');
+                localStorage.removeItem('lastFailedAttempt');
+            }
+            
+            return false;
+        }
+
+        function updateAttemptsWarning(attempts) {
+            const attemptsWarning = document.getElementById('attemptsWarning');
+            const loginBtn = document.querySelector('.login-btn');
+            
+            if (attempts === 1) {
+                attemptsWarning.textContent = '1 failed attempt. 2 attempts remaining.';
+                attemptsWarning.classList.add('show');
+            } else if (attempts === 2) {
+                attemptsWarning.textContent = '2 failed attempts. 1 attempt remaining before temporary lockout.';
+                attemptsWarning.classList.add('show');
+            } else if (attempts >= 3) {
+                attemptsWarning.textContent = 'Too many failed attempts. Please wait 5 minutes before trying again.';
+                attemptsWarning.classList.add('show', 'locked');
+                loginBtn.disabled = true;
+                
+                setTimeout(() => {
+                    loginBtn.disabled = false;
+                    hideAttemptsWarning();
+                    localStorage.removeItem('loginAttempts');
+                }, 5 * 60 * 1000);
+            }
+        }
+
+        function hideAttemptsWarning() {
+            const attemptsWarning = document.getElementById('attemptsWarning');
+            attemptsWarning.classList.remove('show', 'locked');
+        }
+
+        // Auto-fill email if "Remember Me" was previously checked
+        function checkRememberMe() {
+            if (localStorage.getItem('rememberMe') === 'true') {
+                const savedEmail = localStorage.getItem('savedEmail');
+                if (savedEmail) {
+                    document.getElementById('email').value = savedEmail;
+                    document.getElementById('rememberMe').checked = true;
+                }
+            }
+        }
+
+        // Check if user is already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'index.html';
+        }
+
+        // Check and show attempts warning on page load
+        const attempts = parseInt(localStorage.getItem('loginAttempts') || '0');
+        if (attempts > 0) {
+            updateAttemptsWarning(attempts);
+        }
+
+        // Sign up link handler
+        document.getElementById('signupLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (!document.querySelector('.login-card').classList.contains('loading')) {
+                showError('Please contact system administrator to create an admin account.');
+            }
+        });
+
+        // Forgot password handler
+        document.querySelector('.forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (!document.querySelector('.login-card').classList.contains('loading')) {
+                showError('Please contact system administrator to reset your admin password.');
+            }
+        });
+
+        // Call this when page loads
+        checkRememberMe();
+
+        // ✅ DEMO: How to add more admins later
+        // Uncomment and modify these lines to add more admin accounts:
+        /*
+        addNewAdmin('manager@liftbot.com', 'Manager123!', 'Operations Manager', 'ADM-MGR001');
+        addNewAdmin('support@liftbot.com', 'Support123!', 'Support Team', 'ADM-SUP001');
+        */
+    </script>
+</body>
+</html>

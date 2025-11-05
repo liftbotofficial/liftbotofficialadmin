@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFTBOT - Admin Dashboard</title>
+ 
+    <!-- To this if CSS is in same folder as HTML: -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- To this if JS is in same folder: -->
+   <!-- Font Awesome Icons -->
+<!-- Alternative Font Awesome CDN -->
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.1/css/all.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="resize-handle"></div>
+            <div class="logo">
+                <span>LIFTBOT</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#admin" class="nav-item" data-page="admin">
+                    <i class="fas fa-users-shield"></i>
+                    <span>Admin Management</span>
+                </a>
+                <a href="#residents" class="nav-item" data-page="residents">
+                    <i class="fas fa-users"></i>
+                    <span>Residents</span>
+                </a>
+                <a href="#reports" class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reports</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">👋 WELCOME, Admin User!</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-menu">
+                        <div class="user-dropdown">
+                            <div class="user-trigger" id="userDropdownTrigger">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <span class="user-name">Admin User</span>
+                                <i class="fas fa-chevron-down dropdown-arrow"></i>
+                            </div>
+
+                             <!-- ADD THIS DROPDOWN MENU -->
+                            <div class="dropdown-menu" id="userDropdownMenu">
+                                <div class="dropdown-item user-info">
+                                    <strong>Admin User</strong>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-user-cog"></i>
+                                    Profile Settings
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-cog"></i>
+                                    Account Settings
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item logout-item" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Logout
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Residents</h3>
+                                <span class="stat-number">247</span>
+                                <span class="stat-change">+5 this week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Active Today</h3>
+                                <span class="stat-number">89</span>
+                                <span class="stat-change">+12 from yesterday</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>System Status</h3>
+                                <span class="stat-number online">Online</span>
+                                <span class="stat-change">All systems operational</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Charts Section -->
+                    <div class="charts-section">
+                        <div class="charts-grid">
+                            <div class="chart-container">
+                                <h3>Access by Level</h3>
+                                <canvas id="dashboardLevelBarChart" height="200"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <h3>Access Trends</h3>
+                                <canvas id="dashboardAccessTrendsChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="activity-section">
+                        <div class="section-header">
+                            <h2>Recent Activity</h2>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <span class="activity-user">John Smith</span>
+                                    <span class="activity-action">accessed Level 15</span>
+                                </div>
+                                <span class="activity-time">2 minutes ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon denied">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <span class="activity-user">Unknown</span>
+                                    <span class="activity-action">access denied</span>
+                                </div>
+                                <span class="activity-time">15 minutes ago</span>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <span class="activity-user">Sarah Johnson</span>
+                                    <span class="activity-action">accessed Level 8</span>
+                                </div>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+<!-- Admin Management Page -->
+<div id="admin-page" class="page">
+    <div class="section-header">
+        <h2>Admin Management</h2>
+        <div class="header-actions">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search admins...">
+            </div>
+            <button class="btn-primary" id="showAdminForm">
+                <i class="fas fa-plus"></i> Add Admin
+            </button>
+        </div>
+    </div>
+
+    <!-- Admins Grid -->
+    <div class="admins-grid">
+        <!-- Admin cards will be loaded dynamically from Firebase -->
+        <div class="empty-state">
+            <i class="fas fa-users-shield"></i>
+            <p>No admins found. Add your first admin user!</p>
+        </div>
+    </div>
+
+    <!-- Admin Registration Form -->
+    <div id="admin-form" class="registration-section" style="display: none;">
+        <div class="form-header">
+            <h2><i class="fas fa-users-shield"></i> ADMIN REGISTRATION</h2>
+            <button class="back-btn" id="backToAdmins">
+                <i class="fas fa-arrow-left"></i> BACK TO ADMINS
+            </button>
+        </div>
+        
+        <form id="adminForm" class="registration-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="adminName" class="required">Full Name</label>
+                    <input type="text" id="adminName" placeholder="e.g. Muhammad Afiq" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminEmail" class="required">Email</label>
+                    <input type="email" id="adminEmail" placeholder="e.g. afqmir1707@gmail.com" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="adminIC" class="required">IC Number</label>
+                    <input type="text" id="adminIC" placeholder="e.g. 051206141111" pattern="[0-9]{12}" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminID">Admin ID</label> <!-- No "required" class -->
+                    <input type="text" id="adminID" placeholder="Auto-generated" readonly style="background-color: #f5f5f5;">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="adminPassword" class="required">Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter password" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminImage">Upload Image</label>
+                    <input type="file" id="adminImage" name="adminImage" accept="image/*">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary submit-btn">
+                <i class="fas fa-user-plus"></i> CREATE ADMIN
+            </button>
+        </form>
+    </div>
+</div>
+
+
+
+
+              <!-- Residents Page -->
+<div id="residents-page" class="page">
+    <div class="section-header">
+        <h2>Resident Management</h2>
+        <div class="header-actions">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search residents...">
+            </div>
+            <button class="btn-primary" id="showRegistrationForm">
+                <i class="fas fa-plus"></i> Add Resident
+            </button>
+        </div>
+    </div>
+
+    <div class="residents-grid">
+        <!-- Resident cards will be loaded dynamically from Firebase -->
+    </div>
+
+    <!-- REGISTRATION FORM -->
+    <div id="registration-form" class="registration-section" style="display: none;">
+        <div class="form-header">
+            <h2><i class="fas fa-user-plus"></i> REGISTRATION FORM</h2>
+            <button class="back-btn" id="backToResidents">
+                <i class="fas fa-arrow-left"></i> BACK
+            </button>
+        </div>
+        
+        <form id="residentForm" class="registration-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fullName" class="required">Full Name</label>
+                    <input type="text" id="fullName" placeholder="e.g. William Sawyer" required>
+                </div>
+                <div class="form-group">
+                    <label for="ic" class="required">IC Number (12 digits)</label>
+                    <input type="text" id="ic" name="ic" pattern="[0-9]{12}" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone" class="required">Phone Number</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10,11}" required>
+            </div>
+            <div class="form-group">
+                <label for="email" class="required">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="level" class="required">Level</label>
+                    <select id="level" name="level" required>
+                        <option value="">Choose level</option>
+                        <option value="1">Level 1</option>
+                        <option value="2">Level 2</option>
+                        <option value="3">Level 3</option>
+                        <option value="4">Level 4</option>
+                        <option value="5">Level 5</option>
+                        <option value="6">Level 6</option>
+                        <option value="7">Level 7</option>
+                        <option value="8">Level 8</option>
+                    </select>
+                    <!-- CHANGED: Added "Dropdown" to ID to make it unique -->
+                    <button type="button" class="add-level-btn" id="addLevelDropdownBtn" style="margin-top: 8px;">
+                        <i class="fas fa-plus"></i> Add Custom Level
+                    </button>
+                    <!-- CHANGED: Added "Dropdown" to ID to make it unique -->
+                    <div class="custom-level-input" id="customLevelDropdownInput" style="display: none; margin-top: 10px;">
+                        <input type="number" id="customLevelDropdown" placeholder="Enter custom level number" min="9" max="50">
+                        <button type="button" class="btn-primary" id="saveCustomLevelDropdown">Add Level</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="required">Level Access</label>
+                <div class="level-access-container">
+                    <div class="level-bubbles" id="levelBubbles">
+                        <!-- Level bubbles 1-8 will be added here by JavaScript -->
+                    </div>
+                    <!-- CHANGED: This keeps the original ID since JavaScript uses this one -->
+                    <button type="button" class="add-level-btn" id="addLevelBtn">
+                        <i class="fas fa-plus"></i> Add Level
+                    </button>
+                </div>
+                <div class="selected-levels-display">
+                    <input type="text" id="levelAccess" placeholder="Selected levels will appear here" readonly>
+                </div>
+                 <!-- KEEP ORIGINAL ID - JavaScript uses this -->
+                <div class="custom-level-input" id="customLevelInput" style="display: none;">
+                    <input type="number" id="customLevel" placeholder="Enter custom level number" min="9" max="50">
+                    <!-- KEEP ORIGINAL ID - JavaScript uses this -->
+                    <button type="button" class="btn-primary" id="saveCustomLevel">Add Level</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="category" class="required">Category</label>
+                <select id="category" required>
+                    <option value="">Choose one</option>
+                    <option value="long-term">Long-Term</option>
+                    <option value="tenant">Tenant</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="residentImage">Upload Image</label>
+                <input type="file" id="residentImage" name="residentImage" accept="image/*">
+            </div>
+
+            <button type="submit" class="btn-primary submit-btn">SUBMIT</button>
+            
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Your information has been successfully submitted!
+            </div>
+        </form>
+    </div>
+</div>
+
+                <!-- Reports Page -->
+                <div id="reports-page" class="page">
+                    <div class="section-header">
+                        <h2>Access Reports & Analytics</h2>
+                       <div class="header-actions">
+                           <select class="date-selector" id="dateFilter">
+                                <option value="1hour">Last 1 Hour</option>
+                                <option value="24hours">Last 24 Hours</option>
+                                <option value="today">Today</option>
+                                <option value="week">Last 7 Days</option>
+                                <option value="month">This Month</option>
+                                <option value="all" selected>All Time</option>
+                            </select>
+                            <button class="btn-primary" id="refreshReports">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                            <button class="btn-primary" id="exportCSV">
+                                <i class="fas fa-download"></i> Export CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-container">
+                            <h3>Access by Level</h3>
+                            <canvas id="levelBarChart" height="200"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Access Trends</h3>
+                            <canvas id="accessTrendsChart" height="200"></canvas>
+                        </div>
+                    </div>
+
+                   <div class="access-log">
+                        <h3>Detailed Access Log</h3>
+                        <div class="log-table">
+                            <div class="log-header">
+                                <span>User</span>
+                                <span>Level</span>
+                                <span>Time</span>
+                                <span>Status</span>
+                                <span>Face</span>
+                            </div>
+                            <!-- Real data will be populated here by JavaScript -->
+                        </div>
+                    </div>
+                   <!-- Face View Modal -->
+                    <div id="faceModal" class="modal">
+                        <div class="modal-content">
+                            <span class="close-modal">&times;</span>
+                            <h3><i class="fas fa-user-secret"></i> Unknown Person Face Capture</h3>
+                            <div class="face-image-container">
+                                <img id="modalFaceImage" src="" alt="Captured Face">
+                                <div class="image-loading" id="imageLoading">
+                                    <i class="fas fa-spinner fa-spin"></i> Loading image...
+                                </div>
+                                <div class="image-error" id="imageError" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle"></i> Image not available
+                                </div>
+                            </div>
+                            <div class="face-details">
+                                <p><strong>Time:</strong> <span id="modalTimestamp"></span></p>
+                                <p><strong>Level Attempted:</strong> <span id="modalLevel"></span></p>
+                                <p><strong>Status:</strong> <span class="status-denied">Access Denied</span></p>
+                            </div>
+                            <div class="modal-actions">
+                                <button class="btn-primary" id="downloadFaceBtn">
+                                    <i class="fas fa-download"></i> Download Image
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
